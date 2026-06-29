@@ -1,97 +1,75 @@
-# Bus Stop Reader
+# Accessible Bus Stop Reader Prototype
 
-Accessible bus arrival display reader prototype for Belfast-style bus stops.
+This is a final-year software prototype for helping visually impaired passengers at bus stops.
 
-The prototype uses a Raspberry Pi, button, camera, local OCR, SQL logging, and
-text-to-speech. Local OCR is the primary path; cloud OCR is available as a
-comparison or backup.
+The prototype shows bus arrival times, lets the user press a large accessibility button, and reads the bus timings aloud. It uses a simulated transport authority backend instead of a real bus company API.
 
-## Architecture
+## What The Prototype Demonstrates
+
+- A simulated electronic bus stop display.
+- A large accessibility button.
+- Spoken bus arrival announcements.
+- A FastAPI backend.
+- Structured JSON bus arrival data.
+- SQL database logging.
+- Basic AI delay-risk estimation.
+- API tests and linting.
+- A browser-based demo that works without Raspberry Pi hardware.
+
+The prototype does **not** use camera/OCR. It assumes the accessibility device receives the same structured data that powers the electronic bus stop display.
+
+## Run The Application
+
+From this folder:
+
+```powershell
+cd "C:\Users\faroo\OneDrive\Documents\New project\bus-stop_reader"
+& "C:\Users\faroo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m uvicorn bus_stop_reader.api:app --host 127.0.0.1 --port 8010
+```
+
+Open the prototype demo:
 
 ```text
-Button -> Raspberry Pi Python service -> Camera capture -> OpenCV preprocessing
-       -> Local OCR -> Arrival parser -> Offline TTS -> Speaker
-       -> SQLite local log -> FastAPI backend -> PostgreSQL analytics
+http://127.0.0.1:8010/demo
 ```
 
-## Features
+Open the API documentation:
 
-- Raspberry Pi button/camera workflow with mock hardware mode.
-- OCR adapters for PaddleOCR, EasyOCR, Tesseract, Google Vision, and mock OCR.
-- OpenCV preprocessing for display screenshots.
-- Parser for route, destination, and arrival time rows.
-- Text-to-speech output.
-- SQLite/PostgreSQL logging.
-- FastAPI backend with devices, events, parsing, and metrics endpoints.
-- Docker Compose backend with PostgreSQL.
-- Mock Belfast-style display generator.
-- OCR evaluation harness.
+```text
+http://127.0.0.1:8010/docs
+```
 
-## Quick Start
+## How To Use The Demo
+
+1. Open `/demo`.
+2. Check that the simulated bus display shows arrivals.
+3. Click **Press for audio**.
+4. The app fetches bus timings, creates an announcement, and reads it aloud.
+5. Use **Repeat audio** to hear the announcement again.
+
+## Run Tests
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-python -m unittest discover tests
+& "C:\Users\faroo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m pytest
 ```
 
-Run the API:
+Run linting:
 
 ```powershell
-uvicorn bus_stop_reader.api:app --reload
+& "C:\Users\faroo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" -m ruff check bus_stop_reader tests
 ```
 
-Generate mock screens:
+## Main Documentation
 
-```powershell
-python scripts/generate_mock_screens.py --out data/mock_screens --count 10
-```
+Read the full project documentation here:
 
-Evaluate OCR:
+[docs/project-documentation.md](docs/project-documentation.md)
 
-```powershell
-python -m bus_stop_reader.evaluation data/mock_screens/labels.json --engine mock
-```
+Supporting documents:
 
-Run the Raspberry Pi service in mock mode:
+- [docs/architecture.md](docs/architecture.md)
+- [docs/development-plan.md](docs/development-plan.md)
 
-```powershell
-$env:BUS_READER_MOCK_HARDWARE="true"
-$env:BUS_READER_OCR_ENGINE="mock"
-python -m bus_stop_reader.service
-```
+## Prototype Status
 
-## Docker Backend
-
-```bash
-docker compose up --build
-```
-
-The API runs at `http://localhost:8000`.
-
-## DevOps
-
-The repository includes GitHub Actions workflows:
-
-- `CI`: runs unit tests on Python 3.10, 3.11, and 3.12, compiles the source,
-  and validates the API Docker image build on push and pull requests.
-- `Container CD`: publishes the API Docker image to GitHub Container Registry
-  when a version tag such as `v0.1.0` is pushed, or when manually triggered.
-- `Dependabot`: checks weekly for GitHub Actions and Python dependency updates.
-
-## Raspberry Pi Hardware
-
-Suggested prototype parts:
-
-- Raspberry Pi 4 or 5.
-- Raspberry Pi Camera Module 3 or USB webcam.
-- Large tactile GPIO push button.
-- USB or powered speaker.
-- Breadboard/jumper wires.
-- Laptop/tablet mock bus display for lab testing.
-
-## Privacy
-
-Do not store raw public-space images by default in real deployments. This
-prototype logs image paths and OCR text for evaluation only.
+The application is complete enough for a software prototype demonstration. It is not a production transport system and does not connect to a real transport authority API.

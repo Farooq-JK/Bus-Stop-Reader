@@ -7,3 +7,4 @@ __pycache__/
 data/latest_capture.jpg
 data/latest_capture.txt
 data/mock_screens/
+data/*.log

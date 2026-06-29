@@ -18,7 +18,7 @@ def _engine_kwargs(database_url: str) -> dict:
 
 settings = get_settings()
 engine = create_engine(settings.database_url, future=True, **_engine_kwargs(settings.database_url))
-SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False, future=True)
 
 
 def create_schema() -> None:

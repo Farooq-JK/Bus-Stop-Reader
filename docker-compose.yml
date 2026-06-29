@@ -5,6 +5,7 @@ services:
       dockerfile: Dockerfile.api
     environment:
       BUS_READER_DATABASE_URL: postgresql+psycopg://bus_reader:bus_reader@db:5432/bus_reader
+      BUS_READER_API_KEY: local-dev-key
       BUS_READER_DEVICE_ID: docker-api
       BUS_READER_LOCATION_NAME: Belfast lab backend
     ports:
