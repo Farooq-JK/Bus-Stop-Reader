@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      BUS_READER_DATABASE_URL: postgresql+psycopg://bus_reader:bus_reader@db:5432/bus_reader
+      BUS_READER_DEVICE_ID: docker-api
+      BUS_READER_LOCATION_NAME: Belfast lab backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bus_reader
+      POSTGRES_PASSWORD: bus_reader
+      POSTGRES_DB: bus_reader
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bus_reader -d bus_reader"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

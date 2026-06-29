@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.sqlite3
+data/latest_capture.jpg
+data/latest_capture.txt
+data/mock_screens/
