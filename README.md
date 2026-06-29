@@ -70,6 +70,16 @@ docker compose up --build
 
 The API runs at `http://localhost:8000`.
 
+## DevOps
+
+The repository includes GitHub Actions workflows:
+
+- `CI`: runs unit tests on Python 3.10, 3.11, and 3.12, compiles the source,
+  and validates the API Docker image build on push and pull requests.
+- `Container CD`: publishes the API Docker image to GitHub Container Registry
+  when a version tag such as `v0.1.0` is pushed, or when manually triggered.
+- `Dependabot`: checks weekly for GitHub Actions and Python dependency updates.
+
 ## Raspberry Pi Hardware
 
 Suggested prototype parts:
